@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACCA F3 trener</title>
+<meta name="claude:search" content="ACCA F3 (Financial Accounting) exam trainer with bilingual English–Uzbek flashcards, topic practice questions and a timed mock exam. Learners flip term cards, answer multiple-choice questions with instant explanations, and track weak topics and past mistakes. Clean datasheet look with a cobalt title strip. Also called a quiz app, exam simulator or flashcard deck.">
+<meta name="theme-color" content="#1240e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ACCA F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mut:light-dark(#555c70,#9aa3bb);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d5dcf2,#252d4a);--co:#1240e0;--co2:light-dark(#1240e0,#6f8dff);--ok:light-dark(#0b7a3e,#46c97f);--bad:light-dark(#c4231c,#ff6b62);--okz:light-dark(#e3f6ea,#10291c);--badz:light-dark(#fde8e6,#341615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.pri{background:var(--co);color:#fff;border-color:var(--co);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.uz{color:var(--mut);font-size:15px;display:block;margin-top:2px}
+body.nouz .uz{display:none}
+.hid{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--co);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+.top h1{font-size:clamp(26px,4vw,40px)}
+.top p{margin:4px 0 0;opacity:.85;font-size:15px}
+.cd{font-family:"Space Grotesk";text-align:right}
+.cd b{font-size:34px;display:block;line-height:1}
+.tabs{background:var(--zone);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;align-items:center}
+.tabs button{flex:none;border:0;background:transparent;font-weight:500}
+.tabs button[aria-current=true]{background:var(--co);color:#fff}
+.tog{margin-left:auto;flex:none;display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);white-space:nowrap}
+.tog input{width:20px;height:20px;accent-color:var(--co)}
+</style>
+<header class="top"><div class="wrap">
+ <div><h1>ACCA F3 trener</h1><p>Financial Accounting · flashcardlar, mavzu mashqlari, mock imtihon</p></div>
+ <div class="cd"><b id="days">–</b><span>kun qoldi · imtihon 30-dekabr</span></div>
+</div></header>
+<nav class="tabs"><div class="wrap">
+ <button data-v="home" aria-current="true">Bosh sahifa</button>
+ <button data-v="cards">Flashcardlar</button>
+ <button data-v="prac">Mashq</button>
+ <button data-v="mock">Mock imtihon</button>
+ <button data-v="mist">Xatolarim</button>
+ <label class="tog"><input type="checkbox" id="uzt" checked> O'zbekcha tarjima</label>
+</div></nav>
+
+<style>
+main{padding-block:24px 64px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.st{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.st b{font:700 32px/1 "Space Grotesk";display:block;color:var(--co2)}
+.st span{font-size:14px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.sec h2{font-size:24px;margin-bottom:12px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 110px 48px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.trow small{display:block;color:var(--mut);font-size:13px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--co2)}
+.bar i.lo{background:var(--bad)}.bar i.hi{background:var(--ok)}
+.pct{font:600 15px "Space Grotesk";text-align:right}
+.weak{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:16px}
+.weak li{margin:6px 0}
+.go{display:grid;gap:10px;margin-top:16px}
+.go button{text-align:left}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+<main class="wrap">
+<section id="v-home">
+ <div class="stats">
+  <div class="st"><b id="s1">0</b><span>yechilgan savollar</span></div>
+  <div class="st"><b id="s2">–</b><span>umumiy to'g'rilik</span></div>
+  <div class="st"><b id="s3">0</b><span>o'rganilgan atamalar</span></div>
+  <div class="st"><b id="s4">–</b><span>oxirgi mock natijasi</span></div>
+ </div>
+ <div class="grid2">
+  <div class="sec"><h2>Mavzular bo'yicha natija</h2><div id="tlist"></div></div>
+  <div class="sec"><h2>Nimaga e'tibor berish kerak</h2>
+   <div class="weak"><div id="weak"></div>
+    <div class="go">
+     <button class="pri" id="goWeak">Zaif mavzular bo'yicha mashq qilish</button>
+     <button id="goMock">35 savollik mock imtihon boshlash</button>
+    </div>
+    <p class="note">Natijalar faqat shu brauzerda saqlanadi. Imtihon formati: 2 soat; A bo'lim — 35 ta savol (har biri 2 ball), B bo'lim — 15 ballik 2 ta MTQ. O'tish bali 50%.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px;max-width:100%}
+.fc{border:2px solid var(--co);border-radius:14px;min-height:260px;padding:28px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;background:var(--bg);max-width:720px;margin:0 auto}
+.fc .tp{font-size:13px;color:var(--mut);margin-bottom:12px}
+.fc .en{font:700 clamp(26px,5vw,40px)/1.1 "Space Grotesk";color:var(--co2)}
+.fc .bk{margin-top:18px;border-top:1px dashed var(--line);padding-top:18px}
+.fc .bk b{font-size:20px;display:block;margin-bottom:6px}
+.fc .hint{font-size:13px;color:var(--mut);margin-top:16px}
+.fcb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.fcb .no{border-color:var(--bad);color:var(--bad)}.fcb .yes{border-color:var(--ok);color:var(--ok)}
+.prog{text-align:center;color:var(--mut);font-size:14px;margin-top:10px}
+</style>
+<section id="v-cards" class="hid">
+ <div class="ctl"><select id="cT"></select><select id="cF"><option value="all">Hamma kartalar</option><option value="u">Faqat bilmaganlarim</option></select><button id="cSh">Aralashtirish</button></div>
+ <div class="fc" id="fc" tabindex="0" role="button" aria-label="Kartani aylantirish"></div>
+ <div class="fcb"><button id="cPrev">← Oldingi</button><button class="no" id="cNo">Bilmadim</button><button class="yes" id="cYes">Bildim</button><button id="cNext">Keyingi →</button></div>
+ <div class="prog" id="cProg"></div>
+</section>
+
+<style>
+.qbox{max-width:820px}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:10px}
+.qt{font-size:18px;font-weight:500;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;text-align:left;align-items:flex-start;padding:12px 14px;width:100%}
+.opt .l{font:700 16px "Space Grotesk";color:var(--co2);flex:none;width:20px}
+.opt.sel{border-color:var(--co);background:var(--zone)}
+.opt.ok{border-color:var(--ok);background:var(--okz)}
+.opt.bad{border-color:var(--bad);background:var(--badz)}
+.ex{margin-top:16px;padding:14px 16px;border-left:4px solid var(--co);background:var(--zone);border-radius:0 8px 8px 0;font-size:15px}
+.ex b.r{color:var(--ok)}.ex b.w{color:var(--bad)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.timer{font:700 22px "Space Grotesk";color:var(--co2)}
+.timer.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.dots button{min-height:36px;min-width:36px;padding:0;font-size:13px}
+.dots button.a{background:var(--zone);border-color:var(--co2)}
+.dots button.c{outline:2px solid var(--co)}
+.res{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+.res .big{font:700 52px/1 "Space Grotesk"}
+.res .big.p{color:var(--ok)}.res .big.f{color:var(--bad)}
+.rv{border-bottom:1px solid var(--line);padding:14px 0}
+.rv .qt{font-size:16px;margin-bottom:6px}
+.empty{padding:30px;text-align:center;color:var(--mut);background:var(--zone);border-radius:10px}
+</style>
+<section id="v-prac" class="hid">
+ <div class="ctl"><select id="pT"></select><button class="pri" id="pGo">Boshlash</button></div>
+ <div id="pArea"></div>
+</section>
+
+<section id="v-mock" class="hid">
+ <div id="mArea"></div>
+</section>
+
+<section id="v-mist" class="hid">
+ <div class="ctl"><button class="pri" id="mRe">Xatolarni qayta ishlash</button><button id="mClr">Ro'yxatni tozalash</button></div>
+ <div id="mList"></div>
+</section>
+</main>
+
+<script>
+{
+const T=[
+["Context & Conceptual Framework","Konseptual asos"],
+["Double entry & books of prime entry","Ikki yoqlama yozuv va registrlar"],
+["Sales tax","Sotuv solig'i (QQS)"],
+["Inventory","Tovar-moddiy zaxiralar"],
+["Non-current assets & depreciation","Uzoq muddatli aktivlar va amortizatsiya"],
+["Intangible assets","Nomoddiy aktivlar"],
+["Accruals & prepayments","Hisoblangan va oldindan to'langan summalar"],
+["Receivables & irrecoverable debts","Debitorlar va umidsiz qarzlar"],
+["Provisions & contingencies","Rezervlar va shartli holatlar"],
+["Share capital","Ustav kapitali"],
+["Control accounts & bank reconciliation","Nazorat hisoblari va bank solishtiruvi"],
+["Errors & suspense account","Xatolar va suspense hisob"],
+["Financial statements & cash flows","Moliyaviy hisobotlar va pul oqimi"],
+["Incomplete records","To'liq bo'lmagan yozuvlar"],
+["Consolidation","Konsolidatsiya"],
+["Ratio analysis","Koeffitsiyentlar tahlili"]];
+
+// [topic, english, uzbek, options, answer index, explanation]
+const Q=[
+[0,"Which of the following is a FUNDAMENTAL qualitative characteristic of useful financial information?","Quyidagilardan qaysi biri foydali moliyaviy axborotning ASOSIY (fundamental) sifat xususiyati?",["Comparability","Relevance","Timeliness","Understandability"],1,"Konseptual asosda 2 ta asosiy xususiyat bor: relevance (ahamiyatlilik) va faithful representation (haqqoniy aks ettirish). Qolganlari — enhancing (kuchaytiruvchi) xususiyatlar."],
+[0,"Which of the following is NOT an enhancing qualitative characteristic?","Quyidagilardan qaysi biri kuchaytiruvchi (enhancing) sifat xususiyati EMAS?",["Verifiability","Comparability","Faithful representation","Timeliness"],2,"Faithful representation — asosiy (fundamental) xususiyat. Enhancing xususiyatlar: comparability, verifiability, timeliness, understandability."],
+[0,"To be a faithful representation, information should be:","Haqqoniy aks ettirish uchun axborot qanday bo'lishi kerak?",["Complete, neutral and free from error","Timely, relevant and material","Audited, prudent and comparable","Short, simple and understandable"],0,"Faithful representation = complete (to'liq), neutral (betaraf), free from error (xatosiz)."],
+[0,"Which body issues IFRS Standards?","IFRS standartlarini qaysi tashkilot chiqaradi?",["IFRS Interpretations Committee","IFRS Advisory Council","International Accounting Standards Board (IASB)","IFRS Foundation trustees"],2,"Standartlarni IASB (Xalqaro buxgalteriya standartlari kengashi) chiqaradi. Interpretations Committee faqat izoh (talqin) beradi."],
+[0,"The going concern basis assumes that the entity:","Going concern (uzluksiz faoliyat) asosi korxona haqida nimani taxmin qiladi?",["Will make a profit next year","Will continue in operation for the foreseeable future","Has no liabilities due within 12 months","Will be sold at fair value"],1,"Going concern — korxona yaqin kelajakda faoliyatini davom ettiradi, tugatilmaydi degan taxmin."],
+[0,"Under the Conceptual Framework, an asset is:","Konseptual asosga ko'ra aktiv (asset) nima?",["A present economic resource controlled by the entity as a result of past events","Any item the entity legally owns","Cash and items that will become cash within 12 months","An item with a cost that can be measured"],0,"Aktiv — o'tgan voqealar natijasida korxona nazorat qiladigan hozirgi iqtisodiy resurs. Mulk huquqi shart emas, nazorat muhim."],
+
+[1,"A business buys goods for resale on credit. What is the double entry?","Korxona qayta sotish uchun tovarni nasiyaga sotib oldi. Ikki yoqlama yozuv qanday?",["Dr Inventory, Cr Cash","Dr Purchases, Cr Payables","Dr Payables, Cr Purchases","Dr Purchases, Cr Receivables"],1,"Xarid xarajati oshadi (Dr Purchases), yetkazib beruvchiga qarz paydo bo'ladi (Cr Payables)."],
+[1,"Which of the following is a book of prime entry?","Quyidagilardan qaysi biri birlamchi yozuv registri (book of prime entry)?",["Nominal ledger","Trial balance","Sales day book","Statement of financial position"],2,"Sales day book — kredit sotuvlar birinchi yoziladigan registr. Nominal ledger — bosh kitob, birlamchi registr emas."],
+[1,"The owner takes goods from the business for personal use. What is the double entry?","Egasi korxonadan shaxsiy foydalanish uchun tovar oldi. Yozuv qanday?",["Dr Drawings, Cr Purchases","Dr Purchases, Cr Drawings","Dr Drawings, Cr Sales","Dr Capital, Cr Cash"],0,"Egasining olgani — drawings (Dr). Tovar xariddan chiqariladi (Cr Purchases)."],
+[1,"Which account normally has a CREDIT balance?","Qaysi hisob odatda KREDIT qoldiqqa ega bo'ladi?",["Inventory","Drawings","Purchases","Payables"],3,"Payables (kreditorlar) — majburiyat, kredit qoldiq. Aktivlar, xarajatlar va drawings — debet qoldiq."],
+[1,"Total assets are $120,000 and total liabilities are $45,000. What is capital?","Jami aktivlar $120,000, jami majburiyatlar $45,000. Kapital qancha?",["$165,000","$75,000","$45,000","$120,000"],1,"Assets = Capital + Liabilities → Capital = 120,000 − 45,000 = $75,000."],
+[1,"Opening capital $50,000, profit $18,000, drawings $7,000, new capital introduced $5,000. What is closing capital?","Boshlang'ich kapital $50,000, foyda $18,000, drawings $7,000, qo'shimcha kiritilgan kapital $5,000. Yakuniy kapital qancha?",["$61,000","$66,000","$70,000","$80,000"],1,"50,000 + 18,000 + 5,000 − 7,000 = $66,000."],
+
+[2,"Goods are sold on credit for $12,000 excluding sales tax at 20%. What is the correct entry?","Tovar nasiyaga $12,000 ga sotildi (20% sotuv solig'isiz). To'g'ri yozuv qaysi?",["Dr Receivables 12,000; Cr Sales 12,000","Dr Receivables 14,400; Cr Sales 14,400","Dr Receivables 14,400; Cr Sales 12,000; Cr Sales tax 2,400","Dr Receivables 12,000; Dr Sales tax 2,400; Cr Sales 14,400"],2,"Soliq 12,000 × 20% = 2,400. Mijoz jami 14,400 to'laydi (Dr). Daromad soliqsiz 12,000, soliq — davlatga majburiyat (Cr Sales tax)."],
+[2,"Goods are sold for $6,000 INCLUDING sales tax at 20%. How much is the sales tax?","Tovar $6,000 ga sotildi (20% sotuv solig'i BILAN). Soliq summasi qancha?",["$1,200","$1,000","$1,500","$800"],1,"Soliq ichida bo'lsa: 6,000 × 20/120 = $1,000."],
+[2,"Output tax for the quarter is $8,400 and input tax is $5,100. What is the position with the tax authority?","Chorak uchun output tax $8,400, input tax $5,100. Soliq organi bilan holat qanday?",["$3,300 payable","$3,300 receivable","$13,500 payable","$5,100 receivable"],0,"Output (sotuvdan) − input (xariddan) = 8,400 − 5,100 = $3,300 to'lanishi kerak (payable)."],
+
+[3,"Under IAS 2, inventory is measured at:","IAS 2 ga ko'ra tovar-moddiy zaxiralar qanday baholanadi?",["Cost","Selling price","The higher of cost and net realisable value","The lower of cost and net realisable value"],3,"Inventory = cost (tannarx) va NRV (sof sotish qiymati) dan qaysi biri KICHIK bo'lsa."],
+[3,"An item cost $500. It can be sold for $600 but selling costs of $150 will be incurred. At what value should it be held?","Tovar tannarxi $500. Uni $600 ga sotish mumkin, lekin $150 sotish xarajati bor. Qaysi qiymatda aks ettiriladi?",["$500","$600","$450","$350"],2,"NRV = 600 − 150 = 450. Cost 500 va NRV 450 dan kichigi → $450."],
+[3,"Which cost should NOT be included in the cost of inventory?","Qaysi xarajat inventory tannarxiga kiritilmaydi?",["Purchase price","Import duties","Carriage inwards","Carriage outwards"],3,"Carriage outwards — mijozga yetkazish xarajati, ya'ni sotish xarajati. U tannarxga kirmaydi, davr xarajati bo'ladi."],
+[3,"Opening inventory $8,000, purchases $40,000, closing inventory $10,000. What is cost of sales?","Boshlang'ich zaxira $8,000, xaridlar $40,000, yakuniy zaxira $10,000. Sotilgan tovar tannarxi qancha?",["$38,000","$42,000","$58,000","$32,000"],0,"COS = 8,000 + 40,000 − 10,000 = $38,000."],
+[3,"Opening: 100 units at $10. Purchase: 200 units at $12. Sale: 150 units. What is closing inventory using FIFO?","Boshida 100 dona × $10. Xarid 200 dona × $12. 150 dona sotildi. FIFO bo'yicha yakuniy zaxira qancha?",["$1,500","$1,650","$1,800","$1,700"],2,"FIFO: avval eski tovar sotiladi — 100 × $10 va 50 × $12. Qolgan 150 dona — hammasi $12 dan: 150 × 12 = $1,800."],
+[3,"Which inventory valuation method is NOT permitted by IAS 2?","IAS 2 qaysi baholash usuliga RUXSAT BERMAYDI?",["FIFO","Weighted average cost","LIFO","Specific identification"],2,"LIFO (oxirgi kelgan — birinchi ketadi) IAS 2 bo'yicha taqiqlangan."],
+
+[4,"A machine costs $50,000, has a residual value of $5,000 and a useful life of 5 years. What is the annual straight-line depreciation?","Uskuna $50,000, qoldiq qiymati $5,000, foydali muddati 5 yil. To'g'ri chiziqli yillik amortizatsiya qancha?",["$10,000","$9,000","$11,000","$8,000"],1,"(50,000 − 5,000) / 5 = $9,000."],
+[4,"An asset costing $40,000 is depreciated at 20% reducing balance. What is the charge in Year 2?","$40,000 lik aktiv 20% kamayuvchi qoldiq usulida amortizatsiya qilinadi. 2-yil amortizatsiyasi qancha?",["$8,000","$6,400","$5,120","$7,200"],1,"1-yil: 40,000 × 20% = 8,000 → qoldiq 32,000. 2-yil: 32,000 × 20% = $6,400."],
+[4,"An asset with cost $30,000 and accumulated depreciation $18,000 is sold for $10,000. What is the result?","Tannarxi $30,000, jamg'arilgan amortizatsiyasi $18,000 bo'lgan aktiv $10,000 ga sotildi. Natija qanday?",["Profit $2,000","Loss $2,000","Loss $8,000","Profit $10,000"],1,"Carrying amount = 30,000 − 18,000 = 12,000. Sotuv 10,000 → zarar (loss) $2,000."],
+[4,"Land with a carrying amount of $80,000 is revalued to $120,000. Where is the gain recognised?","Balans qiymati $80,000 bo'lgan yer $120,000 ga qayta baholandi. Foyda qayerda tan olinadi?",["In profit or loss as other income","As a reduction of cost of sales","In the revaluation surplus (other comprehensive income)","In share premium"],2,"Qayta baholashdan oshish ($40,000) foyda/zararga emas, OCI orqali revaluation surplus ga (kapitalga) yoziladi."],
+[4,"Which of the following is capital expenditure?","Quyidagilardan qaysi biri kapital xarajat (capital expenditure)?",["Repairs to an office roof","Annual insurance of a delivery van","Installation cost of a new machine","Cleaning of factory equipment"],2,"Yangi uskunani o'rnatish xarajati uning tannarxiga qo'shiladi (kapitallashtiriladi). Ta'mir, sug'urta va tozalash — joriy xarajat."],
+[4,"An asset costing $24,000 is bought on 1 April 20X1. It is depreciated straight line over 4 years with nil residual value, on a monthly basis. Year end is 31 December. What is the charge for 20X1?","$24,000 lik aktiv 20X1-yil 1-aprelda olindi. 4 yil, qoldiq qiymat nol, to'g'ri chiziqli, oylik hisob. Yil oxiri — 31-dekabr. 20X1 uchun amortizatsiya qancha?",["$6,000","$4,500","$4,000","$3,000"],1,"Yillik: 24,000 / 4 = 6,000. Aprel–dekabr = 9 oy: 6,000 × 9/12 = $4,500."],
+
+[5,"Under IAS 38, research expenditure should be:","IAS 38 ga ko'ra tadqiqot (research) xarajatlari qanday hisobga olinadi?",["Capitalised as an intangible asset","Expensed to profit or loss as incurred","Capitalised once the project is profitable","Shown as a current asset"],1,"Research har doim xarajat (expense) qilinadi. Faqat development ma'lum mezonlar bajarilganda kapitallashtiriladi."],
+[5,"Which of the following is NOT a criterion for capitalising development costs?","Quyidagilardan qaysi biri development xarajatlarini kapitallashtirish mezoni EMAS?",["Technical feasibility of completing the asset","Intention to complete and use or sell it","Expenditure can be measured reliably","The project has been approved by the shareholders"],3,"Mezonlar: texnik imkoniyat, yakunlash niyati, foydalanish/sotish imkoniyati, kelajakdagi iqtisodiy foyda, resurslar mavjudligi, ishonchli o'lchov. Aksiyadorlar tasdig'i mezon emas."],
+
+[6,"On 1 January 20X1 rent of $15,000 is paid for the 15 months to 31 March 20X2. Year end is 31 December 20X1. What is the rent expense for 20X1?","20X1-yil 1-yanvarda 20X2-yil 31-martgacha bo'lgan 15 oy uchun $15,000 ijara to'landi. Yil oxiri 31-dekabr 20X1. 20X1 uchun ijara xarajati qancha?",["$15,000","$12,000","$3,000","$13,000"],1,"Oyiga 1,000. 20X1 ga 12 oy → $12,000 xarajat. Qolgan 3,000 — prepayment (oldindan to'lov), joriy aktiv."],
+[6,"Electricity paid in the year was $4,600. The opening accrual was $400 and the closing accrual is $700. What is the electricity expense?","Yil davomida elektr uchun $4,600 to'landi. Boshlang'ich hisoblangan qarz (accrual) $400, yakuniy $700. Elektr xarajati qancha?",["$4,300","$4,900","$5,700","$4,600"],1,"4,600 − 400 (o'tgan yilniki) + 700 (bu yilniki, hali to'lanmagan) = $4,900."],
+[6,"An accrued expense is shown in the statement of financial position as:","Hisoblangan xarajat (accrual) balansda qanday ko'rsatiladi?",["A current asset","A non-current asset","A current liability","Part of equity"],2,"Accrual — xarajat bo'lgan, lekin hali to'lanmagan → joriy majburiyat. Prepayment esa joriy aktiv."],
+[6,"Rent received in the year was $10,000. At the start of the year rent received in advance was $1,000; at the end of the year rent receivable is $1,500. What is rental income?","Yil davomida ijara daromadi sifatida $10,000 olindi. Yil boshida oldindan olingan ijara $1,000, yil oxirida olinishi kerak bo'lgan ijara $1,500. Ijara daromadi qancha?",["$12,500","$9,500","$10,500","$7,500"],0,"10,000 + 1,000 (o'tgan yil oldindan olingan, bu yil topilgan) + 1,500 (topilgan, hali olinmagan) = $12,500."],
+
+[7,"What is the double entry to write off an irrecoverable debt?","Umidsiz qarzni hisobdan chiqarish yozuvi qanday?",["Dr Receivables, Cr Irrecoverable debts expense","Dr Irrecoverable debts expense, Cr Receivables","Dr Allowance, Cr Cash","Dr Cash, Cr Receivables"],1,"Xarajat oshadi (Dr Irrecoverable debts expense), debitorlik kamayadi (Cr Receivables)."],
+[7,"Receivables are $50,000. A debt of $2,000 is written off. An allowance of 5% of remaining receivables is needed. The opening allowance is $1,800. What is the total charge to profit or loss?","Debitorlar $50,000. $2,000 qarz hisobdan chiqarildi. Qolgan debitorlarning 5% miqdorida allowance kerak. Boshlang'ich allowance $1,800. Foyda/zararga jami qancha xarajat?",["$2,400","$2,600","$4,400","$600"],1,"Qoldiq 48,000 × 5% = 2,400. Allowance oshishi 2,400 − 1,800 = 600. Jami: 2,000 + 600 = $2,600."],
+[7,"A debt of $500 written off last year is unexpectedly received in cash. What is the entry?","O'tgan yili hisobdan chiqarilgan $500 qarz kutilmaganda naqd to'landi. Yozuv qanday?",["Dr Cash, Cr Irrecoverable debts expense","Dr Receivables, Cr Cash","Dr Irrecoverable debts expense, Cr Cash","Dr Cash, Cr Sales"],0,"Pul keldi (Dr Cash), o'tgan yilgi xarajat qaytarildi (Cr Irrecoverable debts expense / recovered)."],
+
+[8,"Under IAS 37, when should a provision be recognised?","IAS 37 ga ko'ra rezerv (provision) qachon tan olinadi?",["When an outflow is possible","When there is a present obligation from a past event, an outflow is probable and a reliable estimate can be made","Whenever management decides to be prudent","Only when the amount is certain"],1,"Uchta shart: o'tgan voqeadan hozirgi majburiyat + resurs chiqishi ehtimoli yuqori (probable) + ishonchli baho."],
+[8,"An outflow of resources is POSSIBLE but not probable. How should it be treated?","Resurs chiqishi MUMKIN, lekin ehtimoli yuqori emas. Qanday aks ettiriladi?",["Recognise a provision","Disclose as a contingent liability","Ignore it completely","Recognise as an expense and a liability"],1,"Possible → contingent liability sifatida izohda ochiladi. Faqat ehtimoli juda past (remote) bo'lsa — hech narsa qilinmaydi."],
+[8,"An inflow of economic benefits is PROBABLE but not virtually certain. How should it be treated?","Iqtisodiy foyda kelishi EHTIMOLI YUQORI, lekin deyarli aniq emas. Qanday aks ettiriladi?",["Recognise as an asset","Disclose as a contingent asset","Recognise as income","No disclosure"],1,"Contingent asset: probable → izohda ochiladi; virtually certain → aktiv sifatida tan olinadi; possible → hech narsa."],
+
+[9,"100,000 shares with a nominal value of $0.50 are issued at $1.20 each. What are the increases in share capital and share premium?","Nominali $0.50 bo'lgan 100,000 aksiya har biri $1.20 dan chiqarildi. Ustav kapitali va share premium qanchaga oshadi?",["Share capital $120,000; premium nil","Share capital $50,000; premium $70,000","Share capital $70,000; premium $50,000","Share capital $100,000; premium $20,000"],1,"Share capital = 100,000 × 0.50 = 50,000. Premium = 100,000 × (1.20 − 0.50) = 70,000."],
+[9,"A company has 200,000 $1 shares and makes a 1 for 4 bonus issue. What is share capital after the issue?","Kompaniyada nominali $1 bo'lgan 200,000 aksiya bor, 1:4 bonus emissiya qilindi. Emissiyadan keyin ustav kapitali qancha?",["$200,000","$250,000","$800,000","$240,000"],1,"Har 4 ta aksiyaga 1 ta bepul: 200,000 / 4 = 50,000 yangi aksiya. 200,000 + 50,000 = $250,000. Pul kelmaydi."],
+[9,"A company with 500,000 $1 shares makes a 1 for 5 rights issue at $1.50. How much cash is raised?","Nominali $1 bo'lgan 500,000 aksiyali kompaniya $1.50 dan 1:5 rights issue qildi. Qancha pul tushadi?",["$100,000","$150,000","$750,000","$50,000"],1,"500,000 / 5 = 100,000 yangi aksiya × 1.50 = $150,000 (share capital +100,000, premium +50,000)."],
+[9,"Where are dividends paid to shareholders shown?","Aksiyadorlarga to'langan dividendlar qayerda ko'rsatiladi?",["Statement of profit or loss as an expense","Statement of changes in equity","Other comprehensive income","Notes only"],1,"Dividend — xarajat emas, foydani taqsimlash. U statement of changes in equity da (va pul oqimida) ko'rsatiladi."],
+
+[10,"Receivables control account: opening $12,000, credit sales $80,000, cash received $75,000, irrecoverable debts $1,000, contra with payables $500. What is the closing balance?","Debitorlar nazorat hisobi: boshlang'ich $12,000, nasiya sotuv $80,000, olingan pul $75,000, umidsiz qarz $1,000, kreditorlar bilan contra $500. Yakuniy qoldiq qancha?",["$16,000","$15,500","$16,500","$14,500"],1,"12,000 + 80,000 − 75,000 − 1,000 − 500 = $15,500."],
+[10,"Payables control: opening $9,000, credit purchases $50,000, payments $47,000, purchase returns $2,000. What is the closing balance?","Kreditorlar nazorat hisobi: boshlang'ich $9,000, nasiya xarid $50,000, to'lovlar $47,000, qaytarilgan xaridlar $2,000. Yakuniy qoldiq?",["$14,000","$12,000","$10,000","$8,000"],2,"9,000 + 50,000 − 47,000 − 2,000 = $10,000."],
+[10,"The cash book shows a debit balance of $2,400. Unpresented cheques are $900 and outstanding lodgements are $600. What is the balance on the bank statement?","Kassa kitobida (cash book) $2,400 debet qoldiq. Hali bankka yetib bormagan cheklar $900, bankka hali tushmagan pul $600. Bank ko'chirmasidagi qoldiq qancha?",["$2,100","$2,700","$3,900","$1,500"],1,"Bank hali chek to'lovlarini ayirmagan (+900), hali pul tushumini qo'shmagan (−600): 2,400 + 900 − 600 = $2,700."],
+[10,"Which item requires an adjustment to the CASH BOOK in a bank reconciliation?","Bank solishtiruvida qaysi band KASSA KITOBIGA tuzatish kiritishni talab qiladi?",["Unpresented cheques","Outstanding lodgements","Bank charges not yet recorded","An error made by the bank"],2,"Bank komissiyasi haqida korxona bank ko'chirmasidan bildi → cash book tuzatiladi. Qolganlari — vaqt farqi yoki bank xatosi, solishtiruvda ko'rsatiladi."],
+
+[11,"Which error would cause the trial balance NOT to balance?","Qaysi xato aylanma-saldo vedomosti (trial balance) teng bo'lmasligiga olib keladi?",["Error of omission","Error of principle","Error of commission","A sale recorded in the receivables account only"],3,"Faqat bir tomonlama yozuv (single-sided entry) TB ni buzadi. Omission, principle, commission — debet ham, kredit ham teng, TB baribir teng bo'ladi."],
+[11,"Trial balance debits total $125,000 and credits total $128,400. What is the suspense account balance?","TB debet jami $125,000, kredit jami $128,400. Suspense hisob qoldig'i qancha?",["$3,400 credit","$3,400 debit","$253,400 debit","Nil"],1,"Debet kam → tenglashtirish uchun suspense ga $3,400 DEBET qo'yiladi."],
+[11,"The cost of a new machine has been debited to the repairs expense account. This is:","Yangi uskuna tannarxi ta'mirlash xarajati hisobiga debet qilindi. Bu qanday xato?",["An error of commission","An error of principle","An error of omission","A transposition error"],1,"Kapital xarajat joriy xarajat sifatida yozildi — hisob turi (asosiy printsip) noto'g'ri → error of principle."],
+
+[12,"Under IAS 7, which is an investing activity?","IAS 7 bo'yicha qaysi biri investitsiya faoliyati?",["Payment of dividends","Purchase of property, plant and equipment","Issue of shares","Payment to suppliers"],1,"PPE sotib olish — investing. Dividend to'lash va aksiya chiqarish — financing. Yetkazib beruvchiga to'lov — operating."],
+[12,"Profit before tax $40,000; depreciation $8,000; increase in inventory $3,000; decrease in receivables $2,000; increase in payables $1,000. What is cash generated from operations (indirect method)?","Soliqgacha foyda $40,000; amortizatsiya $8,000; zaxira oshishi $3,000; debitorlar kamayishi $2,000; kreditorlar oshishi $1,000. Operatsion faoliyatdan pul (bilvosita usul) qancha?",["$48,000","$42,000","$54,000","$46,000"],0,"40,000 + 8,000 − 3,000 + 2,000 + 1,000 = $48,000. Zaxira oshsa pul kamayadi; debitor kamaysa va kreditor oshsa pul ko'payadi."],
+[12,"In the indirect method, a profit on disposal of a non-current asset is:","Bilvosita usulda uzoq muddatli aktivni sotishdan olingan foyda qanday ko'rsatiladi?",["Added to profit before tax","Deducted from profit before tax","Shown under financing activities","Ignored"],1,"Sotishdan foyda — pul emas (sotuv puli investing da). Shuning uchun operatsion bo'limda foydadan AYIRILADI."],
+[12,"Which item does NOT appear in the statement of changes in equity?","Qaysi band kapitaldagi o'zgarishlar hisobotida KO'RINMAYDI?",["Dividends paid","Issue of shares","Revaluation surplus","Depreciation charge"],3,"Amortizatsiya — foyda/zarar hisobotidagi xarajat. SOCE da yil foydasi umumiy summa bo'lib keladi, alohida amortizatsiya emas."],
+[12,"Proceeds from an issue of shares are classified in the statement of cash flows as:","Aksiya chiqarishdan tushgan pul pul oqimlari hisobotida qayerga kiradi?",["Operating activities","Investing activities","Financing activities","Cash equivalents"],2,"Aksiya chiqarish va qarz olish — financing (moliyaviy) faoliyat."],
+
+[13,"Sales are $100,000 and the business uses a mark-up of 25% on cost. What is gross profit?","Sotuv $100,000, tannarxga 25% ustama (mark-up) qo'yiladi. Yalpi foyda qancha?",["$25,000","$20,000","$80,000","$75,000"],1,"Mark-up 25% → sotuv = 125%. Yalpi foyda = 100,000 × 25/125 = $20,000."],
+[13,"Cost of sales is $60,000 and the gross margin is 20%. What are sales?","Sotilgan tovar tannarxi $60,000, yalpi marja (margin) 20%. Sotuv qancha?",["$72,000","$75,000","$80,000","$48,000"],1,"Margin sotuvdan: tannarx = 80% sotuv. Sotuv = 60,000 / 0.8 = $75,000."],
+[13,"Opening inventory $10,000, purchases $50,000, sales $70,000, gross margin 30%. After a fire, inventory of $4,000 remains. What value of inventory was lost?","Boshlang'ich zaxira $10,000, xaridlar $50,000, sotuv $70,000, margin 30%. Yong'indan keyin $4,000 zaxira qoldi. Qancha zaxira yo'qoldi?",["$11,000","$7,000","$15,000","$3,000"],1,"COS = 70,000 × 70% = 49,000. Bo'lishi kerak edi: 10,000 + 50,000 − 49,000 = 11,000. Qolgan 4,000 → yo'qotish $7,000."],
+
+[14,"A subsidiary is an entity that is:","Shu'ba korxona (subsidiary) qanday korxona?",["Significantly influenced by the investor","Controlled by the parent","Jointly controlled","Owned at least 20%"],1,"Subsidiary — bosh kompaniya nazorat (control) qiladi, odatda 50% dan ortiq ovozli aksiya. 20–50% va sezilarli ta'sir — associate."],
+[14,"Consideration $500,000; NCI at fair value $120,000; fair value of subsidiary's net assets $520,000. What is goodwill?","To'langan summa $500,000; NCI adolatli qiymati $120,000; shu'ba korxona sof aktivlari adolatli qiymati $520,000. Goodwill qancha?",["$20,000","$100,000","$140,000","$620,000"],1,"Goodwill = 500,000 + 120,000 − 520,000 = $100,000."],
+[14,"P sold goods to its subsidiary S for $20,000 at a mark-up of 25% on cost. Half of the goods are still in S's inventory at year end. What is the provision for unrealised profit?","P o'z shu'basi S ga $20,000 ga tovar sotdi (tannarxga 25% ustama). Yil oxirida tovarning yarmi S ning omborida qoldi. Realizatsiya qilinmagan foyda (PURP) qancha?",["$2,500","$2,000","$4,000","$5,000"],1,"Jami foyda = 20,000 × 25/125 = 4,000. Yarmi qolgan → $2,000 PURP."],
+[14,"An associate is accounted for in the consolidated financial statements using:","Associate konsolidatsiyalangan hisobotda qaysi usulda hisobga olinadi?",["Full consolidation","The equity method","Proportionate consolidation","At cost with no adjustment"],1,"Associate (sezilarli ta'sir, odatda 20–50%) — equity method."],
+[14,"In consolidation, intra-group receivables and payables are:","Konsolidatsiyada guruh ichidagi debitor va kreditor qarzlar qanday qilinadi?",["Added together","Eliminated (cancelled)","Shown as non-current","Disclosed only"],1,"Guruh bir korxona deb qaraladi, o'ziga o'zi qarz bo'lmaydi → bir-biriga qarzlar chiqarib tashlanadi."],
+
+[15,"Current assets are $60,000 and current liabilities are $40,000. What is the current ratio?","Joriy aktivlar $60,000, joriy majburiyatlar $40,000. Current ratio qancha?",["0.67:1","1.5:1","2:1","1:1"],1,"60,000 / 40,000 = 1.5:1."],
+[15,"Current assets $60,000 (including inventory $20,000); current liabilities $40,000. What is the quick ratio?","Joriy aktivlar $60,000 (shundan zaxira $20,000); joriy majburiyatlar $40,000. Quick ratio qancha?",["1.5:1","1:1","0.5:1","2:1"],1,"(60,000 − 20,000) / 40,000 = 1:1. Quick ratio da inventory hisobga olinmaydi."],
+[15,"Trade receivables are $30,000 and annual credit sales are $365,000. What is the receivables collection period?","Debitorlar $30,000, yillik nasiya sotuv $365,000. Debitorlik aylanish muddati qancha?",["12 days","30 days","45 days","60 days"],1,"30,000 / 365,000 × 365 = 30 kun."],
+[15,"Gross profit is $45,000 and revenue is $150,000. What is the gross profit margin?","Yalpi foyda $45,000, tushum $150,000. Yalpi foyda marjasi qancha?",["30%","45%","33%","70%"],0,"45,000 / 150,000 × 100 = 30%."],
+[15,"Long-term debt is $200,000 and equity is $300,000. What is gearing using debt / (debt + equity)?","Uzoq muddatli qarz $200,000, kapital $300,000. Debt/(debt+equity) bo'yicha gearing qancha?",["67%","40%","60%","50%"],1,"200,000 / 500,000 = 40%."],
+[15,"Profit before interest and tax is $50,000 and capital employed is $250,000. What is ROCE?","Foiz va soliqgacha foyda $50,000, ishlatilgan kapital $250,000. ROCE qancha?",["25%","20%","5%","15%"],1,"50,000 / 250,000 × 100 = 20%."],
+[15,"Inventory is $15,000 and cost of sales is $182,500. What is the inventory holding period?","Zaxira $15,000, sotilgan tovar tannarxi $182,500. Zaxira saqlanish muddati qancha?",["20 days","30 days","45 days","12 days"],1,"15,000 / 182,500 × 365 = 30 kun."]
+];
+
+// [topic, english term, uzbek term, uzbek definition]
+const C=[
+[0,"Asset","Aktiv","O'tgan voqealar natijasida korxona nazorat qiladigan hozirgi iqtisodiy resurs."],
+[0,"Liability","Majburiyat","O'tgan voqealar natijasida iqtisodiy resursni berish bo'yicha hozirgi majburiyat."],
+[0,"Equity","Xususiy kapital","Aktivlardan barcha majburiyatlar ayirilgandan keyin qolgan ulush."],
+[0,"Income","Daromad","Aktivlarning oshishi yoki majburiyatlarning kamayishi natijasida kapitalning oshishi (egalar hissasidan tashqari)."],
+[0,"Expense","Xarajat","Aktivlarning kamayishi yoki majburiyatlarning oshishi natijasida kapitalning kamayishi (egalarga taqsimotdan tashqari)."],
+[0,"Going concern","Uzluksiz faoliyat","Korxona yaqin kelajakda faoliyatini davom ettiradi degan taxmin."],
+[0,"Accruals basis","Hisoblash usuli","Operatsiya pul harakati bo'lganda emas, sodir bo'lgan davrda tan olinadi."],
+[0,"Relevance","Ahamiyatlilik","Axborot foydalanuvchi qaroriga ta'sir qila oladi (bashorat yoki tasdiqlash qiymati bor)."],
+[0,"Faithful representation","Haqqoniy aks ettirish","Axborot to'liq, betaraf va xatosiz bo'lishi."],
+[0,"Materiality","Muhimlilik","Tushirib qoldirilsa yoki noto'g'ri ko'rsatilsa, qarorga ta'sir qiladigan axborot muhim hisoblanadi."],
+[0,"Comparability","Taqqoslanuvchanlik","Turli davrlar va korxonalar ma'lumotini solishtirish imkoniyati."],
+[1,"Double entry","Ikki yoqlama yozuv","Har bir operatsiya bir hisobda debet, boshqasida kredit sifatida teng summada yoziladi."],
+[1,"Book of prime entry","Birlamchi yozuv registri","Operatsiya bosh kitobga o'tishdan oldin birinchi yoziladigan joy (sales day book, cash book va h.k.)."],
+[1,"Nominal ledger","Bosh kitob","Barcha hisob schyotlari jamlangan asosiy kitob."],
+[1,"Trial balance","Aylanma-saldo vedomosti","Barcha hisoblar qoldiqlari ro'yxati; debet va kredit jamlari teng bo'lishi kerak."],
+[1,"Drawings","Egasi olgan mablag'","Yakka tadbirkor korxonadan shaxsiy ehtiyoj uchun olgan pul yoki tovar."],
+[2,"Output tax","Chiqish solig'i","Sotuvdan hisoblangan va davlatga to'lanadigan sotuv solig'i."],
+[2,"Input tax","Kirish solig'i","Xariddan to'langan va qaytarib olinadigan (hisobga olinadigan) sotuv solig'i."],
+[3,"Net realisable value (NRV)","Sof sotish qiymati","Taxminiy sotish narxi minus yakunlash va sotish xarajatlari."],
+[3,"FIFO","Birinchi kelgan — birinchi ketadi","Avval olingan tovar avval sotilgan deb hisoblanadi; qolgan zaxira — eng oxirgi narxlarda."],
+[3,"Weighted average cost","O'rtacha tortilgan tannarx","Har bir dona zaxira o'rtacha narxda baholanadi."],
+[3,"Carriage inwards","Kirish tashish xarajati","Xarid qilingan tovarni olib kelish xarajati; tannarxga kiradi."],
+[3,"Carriage outwards","Chiqish tashish xarajati","Mijozga yetkazish xarajati; sotish xarajati, tannarxga kirmaydi."],
+[4,"Depreciation","Amortizatsiya (eskirish)","Aktiv qiymatini foydali xizmat muddati davomida tizimli taqsimlash."],
+[4,"Residual value","Qoldiq qiymat","Foydali muddat oxirida aktivni sotishdan kutilayotgan summa."],
+[4,"Carrying amount","Balans qiymati","Tannarx (yoki qayta baholangan qiymat) minus jamg'arilgan amortizatsiya."],
+[4,"Straight-line method","To'g'ri chiziqli usul","Har yili bir xil summa: (tannarx − qoldiq qiymat) / foydali muddat."],
+[4,"Reducing balance method","Kamayuvchi qoldiq usuli","Har yili balans qiymatining belgilangan foizi; dastlabki yillarda ko'proq."],
+[4,"Revaluation surplus","Qayta baholash rezervi","Aktivni qayta baholashdan oshish summasi; kapitalda (OCI orqali) ko'rsatiladi."],
+[4,"Capital expenditure","Kapital xarajat","Uzoq muddatli aktivni olish yoki yaxshilash xarajati; kapitallashtiriladi."],
+[4,"Revenue expenditure","Joriy xarajat","Kundalik faoliyat va ta'mir xarajatlari; foyda/zararga yoziladi."],
+[5,"Research","Tadqiqot","Yangi bilim olish uchun o'tkaziladigan ish; har doim xarajat qilinadi."],
+[5,"Development","Ishlanma","Bilimni yangi mahsulotga qo'llash; mezonlar bajarilsa nomoddiy aktiv sifatida kapitallashtiriladi."],
+[6,"Accrual","Hisoblangan xarajat","Davrga tegishli, lekin hali to'lanmagan xarajat; joriy majburiyat."],
+[6,"Prepayment","Oldindan to'lov","Keyingi davr uchun oldindan to'langan xarajat; joriy aktiv."],
+[6,"Deferred income","Kelgusi davr daromadi","Oldindan olingan, lekin hali topilmagan daromad; majburiyat."],
+[7,"Irrecoverable debt","Umidsiz qarz","Undirib bo'lmaydigan debitorlik qarzi; hisobdan chiqarilib, xarajat qilinadi."],
+[7,"Allowance for receivables","Shubhali qarzlar rezervi","Debitorlarning bir qismi undirilmasligi mumkinligi uchun yaratiladigan rezerv."],
+[8,"Provision","Rezerv (baholangan majburiyat)","Muddati yoki summasi noaniq bo'lgan majburiyat; tan olinadi."],
+[8,"Contingent liability","Shartli majburiyat","Ehtimoli mavjud (possible) majburiyat; faqat izohda ochiladi."],
+[8,"Contingent asset","Shartli aktiv","Ehtimoli yuqori (probable) foyda kelishi; izohda ochiladi."],
+[9,"Share premium","Emissiya daromadi","Aksiya nominal qiymatdan yuqori narxda sotilganda olingan ortiqcha summa."],
+[9,"Bonus issue","Bonus emissiya","Mavjud aksiyadorlarga bepul aksiya berish; pul kelmaydi."],
+[9,"Rights issue","Imtiyozli emissiya","Mavjud aksiyadorlarga yangi aksiyani chegirmali narxda sotib olish huquqi."],
+[10,"Control account","Nazorat hisobi","Debitorlar yoki kreditorlar bo'yicha umumiy (jamlangan) hisob."],
+[10,"Contra entry","Kontra (o'zaro hisob-kitob)","Bir kontragent ham debitor, ham kreditor bo'lsa, qarzlarni o'zaro yopish."],
+[10,"Unpresented cheque","Taqdim etilmagan chek","Yozilgan, lekin hali bank orqali to'lanmagan chek."],
+[10,"Outstanding lodgement","Yo'ldagi tushum","Bankka topshirilgan, lekin ko'chirmada hali ko'rinmagan pul."],
+[11,"Suspense account","Vaqtinchalik (suspense) hisob","TB teng bo'lmaganda farq vaqtincha yoziladigan hisob; xato topilgach yopiladi."],
+[11,"Error of principle","Printsip xatosi","Operatsiya noto'g'ri turdagi hisobga yozilgan (masalan, kapital xarajat — joriy xarajatga)."],
+[11,"Error of commission","Kommissiya xatosi","To'g'ri turdagi, lekin boshqa hisobga yozilgan (masalan, boshqa mijoz hisobiga)."],
+[11,"Error of omission","Tushirib qoldirish xatosi","Operatsiya umuman yozilmagan; TB baribir teng."],
+[12,"Operating activities","Operatsion faoliyat","Asosiy daromad keltiruvchi faoliyatdan pul oqimlari."],
+[12,"Investing activities","Investitsiya faoliyati","Uzoq muddatli aktivlarni sotib olish va sotishdan pul oqimlari."],
+[12,"Financing activities","Moliyaviy faoliyat","Aksiya chiqarish, qarz olish/qaytarish, dividend to'lash bilan bog'liq pul oqimlari."],
+[13,"Mark-up","Ustama","Yalpi foyda tannarxga nisbatan foizda."],
+[13,"Margin","Marja","Yalpi foyda sotuvga nisbatan foizda."],
+[14,"Subsidiary","Shu'ba korxona","Bosh kompaniya nazorat qiladigan korxona."],
+[14,"Non-controlling interest (NCI)","Nazorat qilmaydigan ulush","Shu'ba korxonada bosh kompaniyaga tegishli bo'lmagan kapital ulushi."],
+[14,"Goodwill","Gudvil","To'langan summa + NCI minus sof aktivlarning adolatli qiymati."],
+[14,"Associate","Assotsiatsiyalangan korxona","Investor sezilarli ta'sirga ega korxona (odatda 20–50%); equity method."],
+[14,"Unrealised profit (PURP)","Realizatsiya qilinmagan foyda","Guruh ichida sotilib, hali tashqariga sotilmagan tovardagi foyda; chiqarib tashlanadi."],
+[15,"Current ratio","Joriy likvidlik koeffitsiyenti","Joriy aktivlar / joriy majburiyatlar."],
+[15,"Quick ratio","Tezkor likvidlik koeffitsiyenti","(Joriy aktivlar − zaxira) / joriy majburiyatlar."],
+[15,"Gearing","Qarz yuki koeffitsiyenti","Qarz / (qarz + kapital) — korxona qanchalik qarzga tayanishi."],
+[15,"ROCE","Ishlatilgan kapital rentabelligi","Foiz va soliqgacha foyda / ishlatilgan kapital × 100%."]
+];
+
+const K="f3trainer_v1";
+let S={q:{},c:{},m:[]};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const L="ABCD";
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const record=(i,ok)=>{const r=S.q[i]||{c:0,w:0,l:0};ok?r.c++:r.w++;r.l=ok?1:0;S.q[i]=r;save()};
+
+// countdown
+{const t=new Date(),e=new Date(2026,11,30),d=Math.ceil((e-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);$("days").textContent=d>0?d:0}
+
+// translation toggle
+try{if(localStorage.getItem(K+"_uz")==="0"){$("uzt").checked=false;document.body.classList.add("nouz")}}catch(e){}
+$("uzt").addEventListener("change",e=>{document.body.classList.toggle("nouz",!e.target.checked);try{localStorage.setItem(K+"_uz",e.target.checked?"1":"0")}catch(x){}});
+
+// tabs
+const views=["home","cards","prac","mock","mist"];
+function show(v){views.forEach(x=>$("v-"+x).classList.toggle("hid",x!==v));document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+ if(v==="home")home();if(v==="cards")card();if(v==="mist")mist();if(v==="mock"&&!M)mockStart();window.scrollTo(0,0)}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v)));
+
+// topic stats
+function tstat(t){let c=0,w=0;Q.forEach((q,i)=>{if(q[0]===t&&S.q[i]){c+=S.q[i].c;w+=S.q[i].w}});return{c,w,n:c+w,p:c+w?Math.round(c/(c+w)*100):null}}
+function weakTopics(){return T.map((_,t)=>({t,...tstat(t)})).sort((a,b)=>(a.p??-1)-(b.p??-1))}
+
+function home(){
+ let c=0,w=0;Object.values(S.q).forEach(r=>{c+=r.c;w+=r.w});
+ $("s1").textContent=c+w;$("s2").textContent=c+w?Math.round(c/(c+w)*100)+"%":"–";
+ $("s3").textContent=Object.values(S.c).filter(x=>x==="k").length+" / "+C.length;
+ const lm=S.m[S.m.length-1];$("s4").textContent=lm?lm.p+"%":"–";
+ $("tlist").innerHTML=T.map((t,i)=>{const s=tstat(i),cl=s.p===null?"":s.p<50?"lo":s.p>=75?"hi":"";
+  return `<div class="trow"><div>${t[1]}<small>${t[0]} · ${Q.filter(q=>q[0]===i).length} savol</small></div><div class="bar"><i class="${cl}" style="width:${s.p??0}%"></i></div><div class="pct">${s.p===null?"–":s.p+"%"}</div></div>`}).join("");
+ const tried=weakTopics().filter(x=>x.n>0&&x.p<75).slice(0,4),un=T.filter((_,i)=>!tstat(i).n).length;
+ $("weak").innerHTML=(tried.length?`<p style="margin-top:0">Eng zaif mavzular:</p><ol>${tried.map(x=>`<li><b>${T[x.t][1]}</b> — ${x.p}%</li>`).join("")}</ol>`:`<p style="margin-top:0">${c+w?"Zo'r! Hozircha 75% dan past mavzu yo'q.":"Hali savol yechilmagan. Mashq yoki mock imtihondan boshlang — natijalar shu yerda chiqadi."}</p>`)+(un&&c+w?`<p>Hali ${un} ta mavzu sinab ko'rilmagan.</p>`:"");
+}
+$("goWeak").addEventListener("click",()=>{show("prac");$("pT").value="weak";pracStart()});
+$("goMock").addEventListener("click",()=>{M=null;show("mock")});
+
+// ---------- flashcards ----------
+const topOpts=extra=>extra+T.map((t,i)=>`<option value="${i}">${t[1]}</option>`).join("");
+$("cT").innerHTML=topOpts('<option value="all">Barcha mavzular</option>');
+let deck=[],ci=0,flip=false;
+function buildDeck(sh){const t=$("cT").value,f=$("cF").value;deck=C.map((_,i)=>i).filter(i=>(t==="all"||C[i][0]==+t)&&(f==="all"||S.c[i]!=="k"));if(sh)deck=shuf(deck);ci=0;flip=false;card()}
+function card(){
+ if(!deck.length&&$("cF").value==="all"&&$("cT").value==="all"&&!flip)deck=C.map((_,i)=>i);
+ const fc=$("fc");
+ if(!deck.length){fc.innerHTML=`<div class="tp">Bu filtr bo'yicha karta qolmadi</div><div class="en">Barakalla!</div>`;$("cProg").textContent="";return}
+ const k=C[deck[ci]],st=S.c[deck[ci]];
+ fc.innerHTML=`<div class="tp">${T[k[0]][1]}${st==="k"?" · ✓ bilaman":st==="u"?" · takrorlash kerak":""}</div><div class="en">${k[1]}</div>`+(flip?`<div class="bk"><b>${k[2]}</b>${k[3]}</div>`:`<div class="hint">Javobni ko'rish uchun bosing</div>`);
+ const kn=deck.filter(i=>S.c[i]==="k").length;$("cProg").textContent=`${ci+1} / ${deck.length} · bilganlarim: ${kn}`;
+}
+const fcFlip=()=>{flip=!flip;card()};
+$("fc").addEventListener("click",fcFlip);
+$("fc").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fcFlip()}});
+const mv=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;flip=false;card()};
+$("cNext").addEventListener("click",()=>mv(1));$("cPrev").addEventListener("click",()=>mv(-1));
+const mark=v=>{if(!deck.length)return;S.c[deck[ci]]=v;save();mv(1)};
+$("cYes").addEventListener("click",()=>mark("k"));$("cNo").addEventListener("click",()=>mark("u"));
+$("cT").addEventListener("change",()=>buildDeck(false));$("cF").addEventListener("change",()=>buildDeck(false));$("cSh").addEventListener("click",()=>buildDeck(true));
+document.addEventListener("keydown",e=>{if($("v-cards").classList.contains("hid")||e.target.tagName==="SELECT")return;if(e.key==="ArrowRight")mv(1);if(e.key==="ArrowLeft")mv(-1)});
+
+// ---------- question rendering ----------
+function qHTML(i,sel,reveal,name){
+ const q=Q[i];
+ return `<div class="qt">${q[1]}<span class="uz">${q[2]}</span></div><div class="opts">${q[3].map((o,j)=>{
+  let c="opt";if(reveal){if(j===q[4])c+=" ok";else if(j===sel)c+=" bad"}else if(j===sel)c+=" sel";
+  return `<button class="${c}" data-${name}="${j}"${reveal?" disabled":""}><span class="l">${L[j]}</span><span>${o}</span></button>`}).join("")}</div>`+
+  (reveal?`<div class="ex">${sel===q[4]?'<b class="r">To\'g\'ri!</b>':`<b class="w">Noto'g'ri.</b> To'g'ri javob: <b>${L[q[4]]}</b>.`} ${q[5]}</div>`:"");
+}
+
+// ---------- practice ----------
+$("pT").innerHTML=topOpts('<option value="all">Barcha mavzular (aralash)</option><option value="weak">Eng zaif mavzular</option>');
+let P=null;
+function pracStart(set){
+ let ids;const t=$("pT").value;
+ if(set)ids=set;
+ else if(t==="all")ids=Q.map((_,i)=>i);
+ else if(t==="weak"){const w=weakTopics().slice(0,4).map(x=>x.t);ids=Q.map((_,i)=>i).filter(i=>w.includes(Q[i][0]))}
+ else ids=Q.map((_,i)=>i).filter(i=>Q[i][0]==+t);
+ P={ids:shuf(ids),k:0,sel:null,done:false,ok:0};pracDraw();
+}
+function pracDraw(){
+ const a=$("pArea");
+ if(!P){a.innerHTML=`<div class="empty">Mavzuni tanlang va «Boshlash»ni bosing. Har bir javobdan keyin darhol izoh chiqadi.</div>`;return}
+ if(P.k>=P.ids.length){a.innerHTML=`<div class="res"><div class="big ${P.ok/P.ids.length>=.5?"p":"f"}">${P.ok} / ${P.ids.length}</div><p>Mashq tugadi. Xatolar «Xatolarim» bo'limiga tushdi.</p><div class="nav"><button class="pri" id="pAgain">Yana bir marta</button><button id="pHome">Bosh sahifa</button></div></div>`;
+  $("pAgain").addEventListener("click",()=>pracStart(P.ids));$("pHome").addEventListener("click",()=>show("home"));return}
+ const i=P.ids[P.k];
+ a.innerHTML=`<div class="qbox"><div class="qh"><span>Savol ${P.k+1} / ${P.ids.length}</span><span>${T[Q[i][0]][1]}</span></div>${qHTML(i,P.sel,P.done,"p")}<div class="nav">${P.done?`<button class="pri" id="pN">Keyingi savol →</button>`:""}<button id="pStop">Tugatish</button></div></div>`;
+ a.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{P.sel=+b.dataset.p;P.done=true;const ok=P.sel===Q[i][4];if(ok)P.ok++;record(i,ok);pracDraw()}));
+ if(P.done)$("pN").addEventListener("click",()=>{P.k++;P.sel=null;P.done=false;pracDraw();window.scrollTo(0,0)});
+ $("pStop").addEventListener("click",()=>{P.ids=P.ids.slice(0,P.k+(P.done?1:0));P.k=P.ids.length;pracDraw()});
+}
+$("pGo").addEventListener("click",()=>pracStart());
+pracDraw();
+
+// ---------- mock ----------
+let M=null,tick=null;
+function mockStart(){
+ clearInterval(tick);M=null;
+ $("mArea").innerHTML=`<div class="res"><h2 style="font-size:26px;margin-bottom:8px">Mock imtihon</h2>
+ <p>Haqiqiy imtihondagidek: vaqt chegarasi bor, javoblar oxirida tekshiriladi, har bir savol 2 ball, o'tish bali 50%. Savollar orasida erkin o'tish va javobni o'zgartirish mumkin.</p>
+ <div class="nav"><button class="pri" data-n="35">To'liq A bo'lim: 35 savol · 84 daqiqa</button><button data-n="10">Qisqa: 10 savol · 24 daqiqa</button></div>
+ <p class="note">Haqiqiy imtihon 2 soat: A bo'lim 35 savol (70 ball) va B bo'lim 2 ta MTQ (30 ball). Bu yerda A bo'lim formatidagi savollar.</p></div>`+mockHist();
+ $("mArea").querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",()=>mockGo(+b.dataset.n)));
+}
+function mockHist(){if(!S.m.length)return"";return`<h2 style="font-size:20px;margin:8px 0">Oldingi natijalar</h2>`+S.m.slice(-8).reverse().map(m=>`<div class="trow"><div>${m.d}<small>${m.n} savol</small></div><div class="bar"><i class="${m.p<50?"lo":"hi"}" style="width:${m.p}%"></i></div><div class="pct">${m.p}%</div></div>`).join("")}
+function mockGo(n){
+ // spread across topics: one per topic first, then random
+ const byT=T.map((_,t)=>shuf(Q.map((_,i)=>i).filter(i=>Q[i][0]===t)));
+ let pick=[];if(n>=T.length)byT.forEach(a=>pick.push(a[0]));
+ const rest=shuf(Q.map((_,i)=>i).filter(i=>!pick.includes(i)));pick=shuf(pick.concat(rest.slice(0,n-pick.length)));
+ M={ids:pick,a:Array(pick.length).fill(null),k:0,end:Date.now()+Math.round(n*2.4*60000),over:false};
+ tick=setInterval(()=>{if(!M||M.over)return;if(Date.now()>=M.end)mockFinish();else{const el=$("tm");if(el)el.replaceWith(timerEl())}},1000);
+ mockDraw();
+}
+function timerEl(){const s=Math.max(0,Math.round((M.end-Date.now())/1000)),e=document.createElement("span");e.id="tm";e.className="timer"+(s<300?" low":"");e.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;return e}
+function mockDraw(){
+ const a=$("mArea"),i=M.ids[M.k],ans=M.a.filter(x=>x!==null).length;
+ a.innerHTML=`<div class="qbox"><div class="qh"><span>Savol ${M.k+1} / ${M.ids.length} · javob berilgan: ${ans}</span><span id="tm"></span></div>
+ ${qHTML(i,M.a[M.k],false,"m")}
+ <div class="nav"><button id="mP"${M.k?"":" disabled"}>← Oldingi</button><button class="pri" id="mN">${M.k<M.ids.length-1?"Keyingi →":"Topshirish"}</button><button id="mF">Imtihonni yakunlash</button></div>
+ <div class="dots">${M.ids.map((_,j)=>`<button data-j="${j}" class="${M.a[j]!==null?"a":""} ${j===M.k?"c":""}" aria-label="Savol ${j+1}">${j+1}</button>`).join("")}</div></div>`;
+ $("tm").replaceWith(timerEl());
+ a.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{M.a[M.k]=+b.dataset.m;mockDraw()}));
+ a.querySelectorAll("[data-j]").forEach(b=>b.addEventListener("click",()=>{M.k=+b.dataset.j;mockDraw()}));
+ $("mP").addEventListener("click",()=>{M.k--;mockDraw()});
+ $("mN").addEventListener("click",()=>{if(M.k<M.ids.length-1){M.k++;mockDraw()}else confirmEnd()});
+ $("mF").addEventListener("click",confirmEnd);
+}
+function confirmEnd(){
+ const left=M.a.filter(x=>x===null).length,box=document.createElement("div");box.className="ex";
+ box.innerHTML=`${left?`<b class="w">${left} ta savolga javob berilmagan.</b> `:""}Imtihonni yakunlaysizmi? <div class="nav"><button class="pri" id="y">Ha, yakunlash</button><button id="n">Davom etish</button></div>`;
+ const q=$("mArea").querySelector(".qbox"),old=q.querySelector(".ex");if(old)old.remove();q.appendChild(box);
+ $("y").addEventListener("click",mockFinish);$("n").addEventListener("click",()=>box.remove());box.scrollIntoView({block:"center"});
+}
+function mockFinish(){
+ clearInterval(tick);M.over=true;
+ let ok=0;const per={};
+ M.ids.forEach((i,j)=>{const r=M.a[j]===Q[i][4];if(r)ok++;if(M.a[j]!==null)record(i,r);else record(i,false);const t=Q[i][0];per[t]=per[t]||{c:0,n:0};per[t].n++;if(r)per[t].c++});
+ const p=Math.round(ok/M.ids.length*100),d=new Date();
+ S.m.push({d:`${d.getDate()}.${String(d.getMonth()+1).padStart(2,"0")} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`,p,n:M.ids.length});save();
+ const rows=Object.entries(per).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n).map(([t,v])=>{const pp=Math.round(v.c/v.n*100);return`<div class="trow"><div>${T[t][1]}<small>${v.c} / ${v.n} to'g'ri</small></div><div class="bar"><i class="${pp<50?"lo":pp>=75?"hi":""}" style="width:${pp}%"></i></div><div class="pct">${pp}%</div></div>`}).join("");
+ $("mArea").innerHTML=`<div class="res"><div class="big ${p>=50?"p":"f"}">${p}%</div><p><b>${ok} / ${M.ids.length}</b> to'g'ri · ${ok*2} / ${M.ids.length*2} ball · ${p>=50?"O'tish bali (50%) bajarildi.":"O'tish bali 50% — hali yetmadi, zaif mavzularni qayta ishlang."}</p>
+ <div class="nav"><button class="pri" id="mAg">Yangi mock</button><button id="mH">Bosh sahifa</button></div></div>
+ <h2 style="font-size:20px;margin-bottom:8px">Mavzular bo'yicha</h2>${rows}
+ <h2 style="font-size:20px;margin:24px 0 8px">Javoblarni ko'rib chiqish</h2>`+M.ids.map((i,j)=>`<div class="rv"><div class="qh"><span>Savol ${j+1}</span><span>${M.a[j]===null?"javob berilmagan":M.a[j]===Q[i][4]?"✓ to'g'ri":"✗ noto'g'ri"}</span></div>${qHTML(i,M.a[j],true,"r")}</div>`).join("");
+ $("mAg").addEventListener("click",mockStart);$("mH").addEventListener("click",()=>{M=null;show("home")});
+ window.scrollTo(0,0);
+}
+
+// ---------- mistakes ----------
+function mist(){
+ const ids=Q.map((_,i)=>i).filter(i=>S.q[i]&&S.q[i].l===0);
+ $("mRe").disabled=!ids.length;$("mClr").disabled=!ids.length;
+ $("mList").innerHTML=ids.length?`<p class="note" style="margin-top:0">Oxirgi urinishda xato qilingan ${ids.length} ta savol. To'g'ri yechsangiz ro'yxatdan chiqadi.</p>`+ids.map(i=>`<div class="rv"><div class="qh"><span>${T[Q[i][0]][1]}</span><span>${S.q[i].w} marta xato</span></div><div class="qt">${Q[i][1]}<span class="uz">${Q[i][2]}</span></div><div class="ex">To'g'ri javob: <b>${Q[i][3][Q[i][4]]}</b>. ${Q[i][5]}</div></div>`).join(""):`<div class="empty">Xatolar ro'yxati bo'sh. Mashq yoki mock imtihonda xato qilgan savollaringiz shu yerga tushadi.</div>`;
+}
+$("mRe").addEventListener("click",()=>{const ids=Q.map((_,i)=>i).filter(i=>S.q[i]&&S.q[i].l===0);if(!ids.length)return;show("prac");pracStart(ids)});
+$("mClr").addEventListener("click",()=>{Object.values(S.q).forEach(r=>{if(r.l===0)r.l=1});save();mist()});
+
+buildDeck(false);home();
+}
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
